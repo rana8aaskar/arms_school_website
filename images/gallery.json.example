@@ -1,0 +1,12 @@
+{
+  "play": [
+    { "file": "images/playgroup/hero", "caption": "Welcome to Litera Kids" },
+    { "file": "images/playgroup/play-1", "caption": "Play time & discovery" },
+    { "file": "images/playgroup/play-2", "caption": "Little artists at work" }
+  ],
+  "senior": [
+    { "file": "images/senior/hero", "caption": "ARMS School campus" },
+    { "file": "images/senior/senior-1", "caption": "Classroom learning" },
+    { "file": "images/senior/senior-2", "caption": "Science & computer labs" }
+  ]
+}

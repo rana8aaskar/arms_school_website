@@ -1,0 +1,5 @@
+{
+  "_comment": "Optional custom photo list. Leave play/senior as null to use the default filenames (images/playgroup/play-1.jpg etc.). See images/README.md for examples.",
+  "play": null,
+  "senior": null
+}
