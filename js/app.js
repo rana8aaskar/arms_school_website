@@ -5,12 +5,16 @@
   var DATA = window.ARMS_DATA;
   var S = DATA.school;
   var EXT = ['.jpg', '.png', '.webp'];
-  var cache = { play: null, senior: null };
+  var cache = { play: null, senior: null, all: null };
   var heroCache = { play: null, senior: null };
   var currentWing = null;
   var lightboxList = [];
   var lightboxIndex = 0;
   var galleryOverride = null;
+  var galleryMode = 'wing';
+  var galleryExpanded = false;
+  var heroToken = { play: 0, senior: 0 };
+  var galleryToken = { play: 0, senior: 0 };
 
   var $ = function (sel, root) { return (root || document).querySelector(sel); };
   var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
@@ -36,10 +40,25 @@
     });
   }
 
+  function resolveItem(it) {
+    if (/\.(jpg|jpeg|png|webp)$/i.test(it.file)) {
+      return Promise.resolve({ src: it.file, caption: it.caption });
+    }
+    return probeImage(it.file).then(function (found) {
+      return found ? { src: found, caption: it.caption } : null;
+    });
+  }
+
   function loadHero(wing) {
-    if (heroCache[wing]) return applyHero(wing, heroCache[wing]);
+    var token = ++heroToken[wing];
+    var custom = galleryOverride && galleryOverride.heroes && galleryOverride.heroes[wing];
+    if (heroCache[wing] || custom) {
+      heroCache[wing] = heroCache[wing] || custom;
+      return applyHero(wing, heroCache[wing]);
+    }
     var folder = wing === 'play' ? 'images/playgroup/hero' : 'images/senior/hero';
     probeImage(folder).then(function (url) {
+      if (token !== heroToken[wing]) return;
       heroCache[wing] = url;
       if (currentWing === wing) applyHero(wing, url);
     });
@@ -59,50 +78,95 @@
     }
   }
 
-  function getGalleryItems(wing) {
-    var list = galleryOverride && Array.isArray(galleryOverride[wing]) ? galleryOverride[wing] : DATA.gallery[wing];
+  function getGalleryItems(key) {
+    var list = galleryOverride && Array.isArray(galleryOverride[key]) && galleryOverride[key].length
+      ? galleryOverride[key] : (key === 'all' ? [] : DATA.gallery[key]);
     return list.slice();
   }
 
   function loadGallery(wing) {
-    if (cache[wing]) return renderGallery(wing, cache[wing]);
-    var items = getGalleryItems(wing);
-    Promise.all(items.map(function (it) {
-      return probeImage(it.file.replace(/\.(jpg|jpeg|png|webp)$/i, '')).then(function (found) {
-        return found ? { src: found, caption: it.caption } : null;
-      });
-    })).then(function (results) {
+    if (cache[wing]) return renderGallery(wing);
+    var token = ++galleryToken[wing];
+    Promise.all(getGalleryItems(wing).map(resolveItem)).then(function (results) {
+      if (token !== galleryToken[wing]) return;
       cache[wing] = results.filter(Boolean);
-      if (currentWing === wing) renderGallery(wing, cache[wing]);
+      if (currentWing === wing) renderGallery(wing);
     });
+    if (!cache.all && galleryOverride && Array.isArray(galleryOverride.all) && galleryOverride.all.length) {
+      Promise.all(galleryOverride.all.map(resolveItem)).then(function (results) {
+        if (token !== galleryToken[wing]) return;
+        cache.all = results.filter(Boolean);
+        if (currentWing === wing) renderGallery(wing);
+      });
+    }
   }
 
-  function renderGallery(wing, photos) {
+  function renderGallery(wing) {
+    var photos = (cache[wing] || []).slice();
+    var allPhotos = cache.all || [];
+    var active = galleryMode === 'all' && allPhotos.length ? allPhotos : photos;
+    var shown = galleryExpanded ? active : active.slice(0, 9);
     var grid = $('#galleryGrid');
+    var controls = $('#galleryControls');
     grid.innerHTML = '';
-    lightboxList = photos.slice();
-    var slots = Math.max(6, Math.min(9, photos.length));
-    for (var i = 0; i < slots; i++) {
-      var photo = photos[i];
-      var item = document.createElement('button');
-      item.type = 'button';
-      item.className = 'gallery-item';
-      if (photo) {
+    controls.innerHTML = '';
+    lightboxList = active;
+
+    if (!active.length) {
+      for (var s = 0; s < 6; s++) {
+        var ph = document.createElement('button');
+        ph.type = 'button';
+        ph.disabled = true;
+        ph.className = 'gallery-item gallery-placeholder';
+        var label = wing === 'play' ? 'Add a Litera Kids photo to images/playgroup/' : 'Add an ARMS photo to images/senior/';
+        ph.innerHTML = '<span class="ph-ico" aria-hidden="true">' + (wing === 'play' ? '✿' : '◆') + '</span><span>' + esc(label) + '</span>';
+        grid.appendChild(ph);
+      }
+    } else {
+      shown.forEach(function (photo, i) {
+        var item = document.createElement('button');
+        item.type = 'button';
+        item.className = 'gallery-item';
         item.setAttribute('aria-label', 'View photo: ' + photo.caption);
         item.innerHTML = '<img src="' + esc(photo.src) + '" alt="' + esc(photo.caption) + '" loading="lazy" />' +
           '<span class="cap">' + esc(photo.caption) + '</span>';
         (function (idx) {
           item.addEventListener('click', function () { openLightbox(idx); });
         })(i);
-      } else {
-        item.disabled = true;
-        item.className = 'gallery-item gallery-placeholder';
-        var label = wing === 'play' ? 'Add a Litera Kids photo to images/playgroup/' : 'Add an ARMS photo to images/senior/';
-        item.innerHTML = '<span class="ph-ico" aria-hidden="true">' + (wing === 'play' ? '✿' : '◆') + '</span><span>' + esc(label) + '</span>';
-      }
-      grid.appendChild(item);
+        grid.appendChild(item);
+      });
     }
-    $('#galleryCount').textContent = photos.length + (photos.length === 1 ? ' photo' : ' photos');
+
+    $('#galleryCount').textContent = active.length + (active.length === 1 ? ' photo' : ' photos') +
+      (shown.length < active.length ? ' · showing ' + shown.length : '');
+
+    if (active.length > shown.length) {
+      var more = document.createElement('button');
+      more.type = 'button'; more.className = 'btn btn--ghost btn--small';
+      more.textContent = 'Show all ' + active.length + ' photos →';
+      more.addEventListener('click', function () { galleryExpanded = true; renderGallery(wing); });
+      controls.appendChild(more);
+    }
+    if (galleryExpanded && active.length > 9) {
+      var less = document.createElement('button');
+      less.type = 'button'; less.className = 'btn btn--ghost btn--small';
+      less.textContent = 'Show fewer';
+      less.addEventListener('click', function () { galleryExpanded = false; renderGallery(wing); });
+      controls.appendChild(less);
+    }
+    if (allPhotos.length > photos.length) {
+      var toggle = document.createElement('button');
+      toggle.type = 'button'; toggle.className = 'text-link gallery-all-toggle';
+      toggle.textContent = galleryMode === 'all'
+        ? '← Back to ' + (wing === 'play' ? 'Litera Kids' : 'Senior Wing') + ' highlights'
+        : 'Browse all ' + allPhotos.length + ' school photos →';
+      toggle.addEventListener('click', function () {
+        galleryMode = galleryMode === 'all' ? 'wing' : 'all';
+        galleryExpanded = false;
+        renderGallery(wing);
+      });
+      controls.appendChild(toggle);
+    }
     $('#galleryHint').hidden = photos.length >= 3;
   }
 
@@ -407,8 +471,9 @@
         .then(function (json) {
           if (json && (json.play || json.senior)) {
             galleryOverride = json;
-            cache = { play: null, senior: null };
-            if (currentWing) loadGallery(currentWing);
+            cache = { play: null, senior: null, all: null };
+            heroCache = { play: null, senior: null };
+            if (currentWing) { loadHero(currentWing); loadGallery(currentWing); }
           }
         }).catch(function () {});
     }

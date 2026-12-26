@@ -18,18 +18,15 @@ Direct links: `index.html#litera-kids` and `index.html#senior-wing`. A switch in
 - **Smart Class Finder** — enter a child's age to get a suggested class, wing and admission document checklist, with a one-tap enquiry shortcut.
 - **WhatsApp Admission Enquiry** — validates the form and opens a pre-filled WhatsApp message to the school office (works with no backend or paid services).
 - **Ask ARMS Assistant** — wing-aware helper answering questions about classes, timings, documents, facilities, photos and contact details.
-- **Auto-loading Photo Gallery + Lightbox** — just drop photos into `images/`; no code editing needed.
+- **Photo Gallery + Lightbox** — 111 real school photos, web-optimised from `skool related/`, with per-wing highlights and a full-school-photos browser.
 - **Call / WhatsApp / Maps / Facebook / Instagram** quick actions throughout.
 - SEO metadata, JSON-LD `School` structured data, accessible controls, reduced-motion support.
 
-## Add your photos
+## Photos
 
-Put photos in `images/playgroup/` and `images/senior/`:
+The `skool related/` folder holds 111 original school photos. Run `python scripts/prepare_photos.py` to generate web-optimised copies in `images/library/` (111 photos ≈ 20 MB instead of 594 MB) and update `images/gallery.json`.
 
-- `images/playgroup/hero.jpg`, `play-1.jpg` … `play-8.jpg`
-- `images/senior/hero.jpg`, `senior-1.jpg` … `senior-8.jpg`
-
-Supported: `.jpg`, `.jpeg`, `.png`, `.webp`. See **[images/README.md](images/README.md)** for custom filenames and captions via `images/gallery.json`.
+To decide which photos belong to **Litera Kids** vs the **Senior Wing**, open **`photos.html`** — a visual assigner where you click Play/Senior for each photo and download the finished `images/gallery.json`. See **[images/README.md](images/README.md)** for details.
 
 ## Run locally
 

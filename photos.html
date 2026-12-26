@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Photo Library & Wing Assigner | ARMS School, Patna</title>
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>
+    body { --primary:#142b4d; --ink:#132642; --ink-soft:#56637a; --border:rgba(20,43,77,.13); --surface:#fff; font-family:'DM Sans',system-ui,sans-serif; background:#faf9f6; }
+    .ph-head { background:#142b4d; color:#fff; padding:24px 0; }
+    .ph-head .container { display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+    .ph-head h1 { font-family:'Cormorant Garamond',Georgia,serif; font-weight:600; font-size:2rem; }
+    .ph-head p { margin:6px 0 0; opacity:.82; font-size:.9rem; }
+    .ph-nav { display:flex; gap:10px; flex-wrap:wrap; }
+    .ph-nav a { padding:9px 14px; border:1px solid rgba(255,255,255,.3); font-size:.84rem; font-weight:600; }
+    .ph-nav a.hl { background:#c59a48; color:#142b4d; border-color:#c59a48; }
+    .ph-bar { position:sticky; top:0; z-index:20; background:rgba(255,255,255,.96); backdrop-filter:blur(10px); border-bottom:1px solid var(--border); padding:14px 0; }
+    .ph-bar-inner { display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+    .ph-counts { font-size:.86rem; font-weight:700; }
+    .ph-counts span { margin-right:14px; }
+    .ph-counts .play { color:#d15c2e; }
+    .ph-counts .senior { color:#142b4d; }
+    .ph-bar button { border:1px solid var(--border); background:#fff; color:var(--ink); padding:9px 14px; font-size:.84rem; font-weight:700; }
+    .ph-bar button.primary { background:#142b4d; color:#fff; border-color:#142b4d; }
+    .ph-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:16px; padding:28px 0 70px; }
+    .ph-card { background:#fff; border:1px solid var(--border); overflow:hidden; display:flex; flex-direction:column; }
+    .ph-card img { width:100%; aspect-ratio:4/3; object-fit:cover; background:#eee; }
+    .ph-card-body { padding:12px; display:flex; flex-direction:column; gap:9px; }
+    .ph-num { font-size:.78rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-soft); }
+    .ph-card input { font-size:.8rem; padding:7px 9px; }
+    .ph-btns { display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+    .ph-btns button { border:1px solid var(--border); background:#fff; padding:8px 6px; font-size:.76rem; font-weight:700; color:var(--ink-soft); }
+    .ph-btns button.on-play { background:#f4764a; color:#fff; border-color:#f4764a; }
+    .ph-btns button.on-senior { background:#142b4d; color:#fff; border-color:#142b4d; }
+    .ph-status { font-size:.72rem; color:#2b8a68; font-weight:700; min-height:1em; }
+    .ph-hidden { display:none !important; }
+  </style>
+</head>
+<body>
+  <header class="ph-head">
+    <div class="container">
+      <div><h1>Photo Library & Wing Assigner</h1><p>Decide which of the 111 school photos appear in Litera Kids and which in the Senior Wing, then download the updated <code>gallery.json</code>.</p></div>
+      <nav class="ph-nav">
+        <a class="hl" href="index.html#litera-kids">Litera Kids ↗</a>
+        <a class="hl" href="index.html#senior-wing">Senior Wing ↗</a>
+        <a href="index.html">Two-wing home ↗</a>
+      </nav>
+    </div>
+  </header>
+  <div class="ph-bar">
+    <div class="container ph-bar-inner">
+      <div class="ph-counts" id="phCounts"></div>
+      <span id="phMsg" style="font-size:.8rem;color:#2b8a68;font-weight:700"></span>
+      <button type="button" id="phFilter">Filter: All</button>
+      <button type="button" id="phBoth">Show in both wings</button>
+      <button type="button" id="phReset">Reset to current</button>
+      <button type="button" class="primary" id="phDownload">Download gallery.json ↓</button>
+    </div>
+  </div>
+  <main class="container"><div class="ph-grid" id="phGrid"></div></main>
+  <script src="js/photos.js"></script>
+</body>
+</html>
