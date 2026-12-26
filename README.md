@@ -1,49 +1,64 @@
 # ARMS School · Litera Kids (Patna) — Smart Website
 
-A modern, mobile-first website for **ARMS School / Litera Kids**, Near Phase 1, Behind Bandhan Bank, Ashiana Nagar Road, Ashiana Nagar, Patna – 800025, Bihar (Est. 2004 · CBSE · English Medium · Co-ed · Play Group to Class X).
+A photo-first, motion-rich website for **ARMS School / Litera Kids**, Near Phase 1, Behind Bandhan Bank, Ashiana Nagar Road, Ashiana Nagar, Patna – 800025, Bihar (Est. 2004 · CBSE · English Medium · Co-ed · Play Group to Class X).
 
-## Two wings, two distinct vibes
+Built with **React + Vite + Framer Motion + Lucide**.
 
-The opening screen lets parents choose a wing. Each wing transforms the entire website — colours, typography, shapes, illustrations, programmes, notices and gallery:
+## What makes it stand out
 
-| Wing | Vibe | Content |
-| --- | --- | --- |
-| **Litera Kids** (Play Group) | Warm, colourful, rounded & playful | Play Group, Nursery, Prep/KG, play-based day, early-years notes |
-| **Senior Wing** (Classes I–X) | Refined navy, gold & classic academic | Foundation → Secondary, CBSE academics, labs, sports & arts |
-
-Direct links: `index.html#litera-kids` and `index.html#senior-wing`. A switch in the header lets parents move between wings anytime, and `⊞` returns to the two-wing gateway.
-
-## Smart features
-
-- **Smart Class Finder** — enter a child's age to get a suggested class, wing and admission document checklist, with a one-tap enquiry shortcut.
-- **WhatsApp Admission Enquiry** — validates the form and opens a pre-filled WhatsApp message to the school office (works with no backend or paid services).
+- **Full-screen dual-wing photo carousel opens the home page** — 14 alternating photos from Litera Kids and the Senior Wing, with autoplay, drag-to-swipe, arrows, progress rail, Ken Burns zoom, scroll parallax, and one-tap buttons to enter either wing.
+- **Two wings, two distinct vibes** — switching a wing morphs the whole site's palette, typography, shapes, programme cards, notices and gallery:
+  | Wing | Vibe | Content |
+  | --- | --- | --- |
+  | **Litera Kids** (Play Group) | Litera Kids coral `#f4764a`, sunshine `#f7ba3e`, mint `#36b88c`, cream `#fffaf1`; rounded Baloo 2 type | Play Group, Nursery, Prep/KG, play-based day, early-years notes |
+  | **Senior Wing** (Classes I–X) | Refined navy `#142b4d` & gold `#c59a48`; editorial Cormorant Garamond | Foundation → Secondary, CBSE academics, labs, sports & arts |
+- **School monogram auto-detection** — drop your monogram in `assets/` and it appears everywhere automatically (see below).
+- **Framer Motion throughout** — layout-animated wing tabs, staggered scroll reveals, spring hovers, marquee, photo collage, lightbox transitions, page transitions and reduced-motion support.
+- **Smart Class Finder** — age → suggested class, wing, note and admission document checklist, with a one-tap enquiry shortcut.
+- **WhatsApp Admission Enquiry** — validates the form and opens a pre-filled WhatsApp message to the school office (no backend or paid services).
 - **Ask ARMS Assistant** — wing-aware helper answering questions about classes, timings, documents, facilities, photos and contact details.
-- **Photo Gallery + Lightbox** — 111 real school photos, web-optimised from `skool related/`, with per-wing highlights and a full-school-photos browser.
-- **Call / WhatsApp / Maps / Facebook / Instagram** quick actions throughout.
-- SEO metadata, JSON-LD `School` structured data, accessible controls, reduced-motion support.
+- **111 real school photos** with per-wing galleries, full-school-browser toggle and keyboard-navigable lightbox.
+- Call / WhatsApp / Maps / Facebook / Instagram quick actions, SEO metadata and JSON-LD `School` structured data.
+
+Direct links: `index.html#litera-kids` and `index.html#senior-wing`.
+
+## School monogram & logos
+
+Your monogram images from `skool related/` are already prepared as transparent PNGs in `assets/`:
+
+- `assets/monogram.png` ← `skool related/arms.jpeg.jpg` (ARMS School crest)
+- `assets/litera-kids.png` ← `skool related/litera kids.jpg` (Litera Kids emblem)
+
+Run `python scripts/prepare_logos.py` any time those source images are updated. `src/components/Monogram.jsx` displays the Litera Kids emblem on the play wing and the ARMS crest elsewhere (header, home carousel, wing heroes, wing showcase cards, footer). To swap in a different file, replace either PNG or add `assets/monogram.svg` / `assets/monogram.webp` — detection is automatic, no code edit needed.
 
 ## Photos
 
-The `skool related/` folder holds 111 original school photos. Run `python scripts/prepare_photos.py` to generate web-optimised copies in `images/library/` (111 photos ≈ 20 MB instead of 594 MB) and update `images/gallery.json`.
+`skool related/` holds the 111 original school photos (untouched). Run `python scripts/prepare_photos.py` to regenerate web-optimised copies in `images/library/` (~20 MB instead of ~594 MB) and `images/gallery.json`.
 
-To decide which photos belong to **Litera Kids** vs the **Senior Wing**, open **`photos.html`** — a visual assigner where you click Play/Senior for each photo and download the finished `images/gallery.json`. See **[images/README.md](images/README.md)** for details.
+To fine-tune which photos appear in **Litera Kids** vs the **Senior Wing**, open **`photos.html`** — a visual assigner where you can click Play/Senior for each photo and download the finished `images/gallery.json`. See **[images/README.md](images/README.md)** for details.
 
 ## Run locally
 
-No build step or dependencies — open `index.html` directly in a browser, or serve the folder:
-
 ```bash
-python -m http.server 8000
-# then open http://localhost:8000
+npm install
+npm run dev
+# then open the URL printed by Vite (usually http://localhost:5173)
 ```
 
-## Deploy
+Production build (outputs to `dist/`):
 
-The repository includes `.nojekyll`, so it works directly with **GitHub Pages** (Settings → Pages → Deploy from branch `main` / root).
+```bash
+npm run build
+npm run preview
+```
+
+## Deploy to GitHub Pages
+
+`dist/` contains the built site plus `images/`, `assets/`, `css/`, `js/`, `photos.html` and `.nojekyll`. Deploy that folder (for example via GitHub Actions uploading `dist/`, or `npm run build` then publishing `dist/` to your Pages branch).
 
 ## Update school information
 
-Most content lives in `js/data.js` (contact details, programmes, notices, FAQs, gallery filenames and class guide). Page structure is in `index.html` and styling in `css/styles.css`.
+Editable content (contact details, wing copy, programmes, day schedule, notices, testimonials, FAQs and class guide) lives in **`js/data.js`**, which `src/data.js` loads. React components are in `src/components/` and all styling/theming in `src/styles.css`.
 
 ## Source of school details
 
