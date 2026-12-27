@@ -9,8 +9,8 @@ function reply(q, view) {
   const s = q.toLowerCase()
   if (/age|play group|nursery|prep|kg|class|which/.test(s)) {
     return view === 'play'
-      ? 'Litera Kids welcomes little ones from <b>Play Group (around 2 years)</b> through <b>Nursery, Prep & Senior KG</b>. Try the <a href="#classFinder">Smart Class Finder</a> for age-wise guidance!'
-      : 'ARMS School offers <b>Play Group to Class X</b> — Litera Kids for early years and Classes I–X in the Senior Wing (CBSE, English medium, co-ed). Try the <a href="#classFinder">Smart Class Finder</a>.'
+      ? 'Litera Kids welcomes little ones from <b>Play Group (around 2 years)</b> through <b>Nursery, Prep & Senior KG</b>. <a href="#admissions">Enquire →</a>'
+      : 'ARMS School offers <b>Play Group to Class X</b> — Litera Kids for early years and Classes I–X in the Senior Wing (CBSE, English medium, co-ed). <a href="#admissions">Enquire →</a>'
   }
   if (/time|hour|open|schedule/.test(s)) return `${SCHOOL.hoursNote} Call <a href="${SCHOOL.phoneHref}">${SCHOOL.phone}</a> to confirm.`
   if (/doc|paper|certificate|aadhaar/.test(s)) return `Usually required: ${DATA.admissionDocs.join('; ')}. The office confirms the final list. <a href="#admissions">Enquire →</a>`

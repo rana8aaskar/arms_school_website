@@ -485,10 +485,6 @@ textarea { resize: vertical; }
 .form-footnote a { color: var(--primary); font-weight: 700; text-decoration: underline; }
 
 /* TESTIMONIALS */
-.rating-pill { background: var(--surface); border: 1px solid var(--border); padding: 10px 18px; font-weight: 800; color: var(--ink); box-shadow: var(--shadow-sm); }
-html[data-wing="play"] .rating-pill { border-radius: 999px; }
-html[data-wing="senior"] .rating-pill { border-radius: 3px; }
-.rating-pill span { font-weight: 500; font-size: .8rem; color: var(--ink-soft); margin-left: 6px; }
 .quote-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
 .quote-card { background: var(--surface); border: 1px solid var(--border); padding: 28px; }
 html[data-wing="play"] .quote-card { border-radius: 26px; }

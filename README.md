@@ -12,10 +12,10 @@ Built with **React + Vite + Framer Motion + Lucide**.
   | --- | --- | --- |
   | **Litera Kids** (Play Group) | Litera Kids coral `#f4764a`, sunshine `#f7ba3e`, mint `#36b88c`, cream `#fffaf1`; rounded Baloo 2 type | Play Group, Nursery, Prep/KG, play-based day, early-years notes |
   | **Senior Wing** (Classes I–X) | Refined navy `#142b4d` & gold `#c59a48`; editorial Cormorant Garamond | Foundation → Secondary, CBSE academics, labs, sports & arts |
-- **School monogram auto-detection** — drop your monogram in `assets/` and it appears everywhere automatically (see below).
-- **Framer Motion throughout** — layout-animated wing tabs, staggered scroll reveals, spring hovers, marquee, photo collage, lightbox transitions, page transitions and reduced-motion support.
-- **Smart Class Finder** — age → suggested class, wing, note and admission document checklist, with a one-tap enquiry shortcut.
-- **WhatsApp Admission Enquiry** — validates the form and opens a pre-filled WhatsApp message to the school office (no backend or paid services).
+- **Clean, uncluttered home page** — full-screen dual-wing carousel, a simple two-wing choice, a short photo strip and a minimal enquiry form.
+- **School monogram auto-detection** — drop your monogram in `assets/` and it appears on a clean white backing everywhere automatically (see below).
+- **Framer Motion throughout** — layout-animated wing tabs, scroll reveals, spring hovers, carousel transitions, lightbox and reduced-motion support.
+- **WhatsApp Quick Enquiry** — a short form that opens a pre-filled WhatsApp message to the school office (no backend or paid services).
 - **Ask ARMS Assistant** — wing-aware helper answering questions about classes, timings, documents, facilities, photos and contact details.
 - **111 real school photos** with per-wing galleries, full-school-browser toggle and keyboard-navigable lightbox.
 - Call / WhatsApp / Maps / Facebook / Instagram quick actions, SEO metadata and JSON-LD `School` structured data.
@@ -58,7 +58,7 @@ npm run preview
 
 ## Update school information
 
-Editable content (contact details, wing copy, programmes, day schedule, notices, testimonials, FAQs and class guide) lives in **`js/data.js`**, which `src/data.js` loads. React components are in `src/components/` and all styling/theming in `src/styles.css`.
+Editable content (contact details, wing copy, programmes, day schedule, notices, testimonials and FAQs) lives in **`js/data.js`**, which `src/data.js` loads. React components are in `src/components/` and all styling/theming in `src/styles.css`.
 
 ## Source of school details
 

@@ -23,8 +23,6 @@ window.ARMS_DATA = {
     instagram: "https://www.instagram.com/armsschool23/",
     maps: "https://www.google.com/maps/search/?api=1&query=ARMS+School+Ashiana+Nagar+Patna+800025",
     mapsEmbed: "https://www.google.com/maps?q=25.6184458,85.0809928&z=16&output=embed",
-    rating: "4.4",
-    reviewCount: "81",
     hoursNote: "Campus opens from 8:30 AM. Class and office hours differ for the Play Group and Senior Wing — please call the office to confirm."
   },
 
@@ -90,7 +88,7 @@ window.ARMS_DATA = {
       stats: [
         { value: "2004", label: "Established" },
         { value: "I–X", label: "CBSE Classes" },
-        { value: "4.4★", label: "Parent rated" }
+        { value: "Co-ed", label: "English Medium" }
       ],
       aboutTitle: "An education that stays with you",
       aboutText: "Since 2004, ARMS School has been a home away from home for families in Ashiana Nagar. We pair a structured CBSE curriculum with personal attention, strong fundamentals, and a wide range of sports, arts and co-curricular activities — so every child finds both discipline and a voice of their own.",
@@ -174,27 +172,9 @@ window.ARMS_DATA = {
     ]
   },
 
-  /* Age-to-class guidance (indicative; school office confirms final eligibility). */
-  classGuide: [
-    { min: 2, max: 3, wing: "play", className: "Play Group", note: "First step into school — play, songs and social skills." },
-    { min: 3, max: 4, wing: "play", className: "Nursery", note: "Early letters, numbers, stories and crafts through play." },
-    { min: 4, max: 5, wing: "play", className: "Junior KG / Prep", note: "Reading readiness, writing practice and creative activities." },
-    { min: 5, max: 6, wing: "play", className: "Senior KG", note: "Confident bridge into Class I." },
-    { min: 6, max: 7, wing: "senior", className: "Class I", note: "Foundation years begin with reading, writing and numeracy." },
-    { min: 7, max: 8, wing: "senior", className: "Class II", note: "Building fluency, confidence and classroom habits." },
-    { min: 8, max: 9, wing: "senior", className: "Class III", note: "Primary curriculum with projects and activities." },
-    { min: 9, max: 10, wing: "senior", className: "Class IV", note: "Deeper concepts in English, Maths, EVS and languages." },
-    { min: 10, max: 11, wing: "senior", className: "Class V", note: "Primary milestone with stronger independent learning." },
-    { min: 11, max: 12, wing: "senior", className: "Class VI", note: "Middle school subjects, labs and co-curriculars." },
-    { min: 12, max: 13, wing: "senior", className: "Class VII", note: "Academic growth, projects, sports and arts." },
-    { min: 13, max: 14, wing: "senior", className: "Class VIII", note: "Preparing steadily for secondary coursework." },
-    { min: 14, max: 15, wing: "senior", className: "Class IX", note: "CBSE secondary curriculum and subject focus." },
-    { min: 15, max: 17, wing: "senior", className: "Class X", note: "Board exam preparation, mentoring and life skills." }
-  ],
-
   testimonials: [
-    { quote: "A warm, safe environment where children actually enjoy coming to school. The dance, music and sports activities are wonderful.", by: "Parent review", source: "Justdial" },
-    { quote: "Clean campus, caring teachers and good infrastructure including a library and labs. It truly feels like a home away from home.", by: "Parent review", source: "Justdial" },
-    { quote: "The early years team handles the little ones with so much patience and affection — our child looks forward to every morning.", by: "Parent review", source: "Litera Kids" }
+    { quote: "A warm, safe environment where children actually enjoy coming to school. The dance, music and sports activities are wonderful.", by: "ARMS parent" },
+    { quote: "Clean campus, caring teachers and good infrastructure including a library and labs. It truly feels like a home away from home.", by: "ARMS parent" },
+    { quote: "The early years team handles the little ones with so much patience and affection — our child looks forward to every morning.", by: "Litera Kids parent" }
   ]
 };

@@ -74,7 +74,7 @@ export default function App() {
         {view !== 'home' && (
           <WingSections wing={view} data={wingData} gallery={gallery} onPhoto={openPhoto} onEnquire={scrollToAdmissions} />
         )}
-        <Admissions setView={setView} />
+        <Admissions />
       </motion.main>
 
       <Footer view={view} setView={setView} />

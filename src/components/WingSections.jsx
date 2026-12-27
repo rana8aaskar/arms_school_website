@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { ArrowUpRight, Check, Images, MapPin, Mail, Phone, Clock, Star } from 'lucide-react'
+import { ArrowUpRight, Check, Images, MapPin, Mail, Phone, Clock } from 'lucide-react'
 import { DATA, SCHOOL } from '../data.js'
 
 const icons = { blocks: '🧱', palette: '🎨', star: '⭐', sun: '☀️', book: '📖', compass: '🧭', flask: '🔬', award: '🏅' }
@@ -45,7 +45,6 @@ export default function WingSections({ wing, data, gallery, onPhoto, onEnquire }
         <div className="container">
           <Reveal className="section-head">
             <div><span className="kicker">{wing === 'play' ? 'EARLY YEARS' : 'ACADEMIC JOURNEY'}</span><h2>{data.programsTitle}</h2></div>
-            <p>Not sure which class fits? Try the <a href="#classFinder">Smart Class Finder</a> below.</p>
           </Reveal>
           <div className="program-grid">
             {data.programs.map((p, idx) => (
@@ -132,15 +131,13 @@ export default function WingSections({ wing, data, gallery, onPhoto, onEnquire }
       {/* Testimonials */}
       <section className="section section--tinted">
         <div className="container">
-          <Reveal className="section-head"><div><span className="kicker">PARENT VOICES</span><h2>What families say</h2></div>
-            <div className="rating-chip"><Star size={16} fill="currentColor" /> {SCHOOL.rating} / 5 <span>81 ratings on Justdial</span></div>
-          </Reveal>
+          <Reveal className="section-head"><div><span className="kicker">PARENT VOICES</span><h2>What families say</h2></div></Reveal>
           <div className="quote-grid">
             {DATA.testimonials.map((t, i) => (
               <motion.figure key={i} className="quote-card" initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.55, delay: i * 0.08 }}>
                 <span className="quote-card__mark">“</span>
                 <blockquote>{t.quote}</blockquote>
-                <figcaption>{t.by} · {t.source}</figcaption>
+                <figcaption>{t.by}{t.source ? ` · ${t.source}` : ''}</figcaption>
               </motion.figure>
             ))}
           </div>
