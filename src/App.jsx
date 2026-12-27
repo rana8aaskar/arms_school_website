@@ -66,7 +66,7 @@ export default function App() {
         {view === 'home' ? (
           <>
             <CarouselHero slides={slides} setView={setView} onEnquire={scrollToAdmissions} />
-            <HomeShowcase gallery={gallery} setView={setView} onPhoto={openPhoto} />
+            <HomeShowcase gallery={gallery} setView={setView} />
           </>
         ) : (
           <WingHero wing={view} data={wingData} photos={wingPhotos} onEnquire={scrollToAdmissions} setView={setView} />

@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion, useScroll, useTransform } from 'framer-motion'
-import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Flower2, Shield, Play } from 'lucide-react'
-import Monogram from './Monogram.jsx'
+import { ArrowUpRight, ChevronLeft, ChevronRight, Flower2, Shield } from 'lucide-react'
 
 const DURATION = 5200
 
@@ -65,7 +64,10 @@ export default function CarouselHero({ slides, setView, onEnquire }) {
             <span className={`dot dot--${slide.wing}`} />
             {meta.kicker}
           </motion.div>
-          <p className="hero-carousel__est">EST. 2004 · A HOME AWAY FROM HOME</p>
+          <div className="hero-carousel__est-row">
+            <p className="hero-carousel__est">EST. 2004 · A HOME AWAY FROM HOME</p>
+            <button className="hero-carousel__enquire" onClick={onEnquire}>Admissions open · Enquire <ArrowUpRight size={14} /></button>
+          </div>
         </div>
 
         <AnimatePresence mode="wait">
@@ -81,16 +83,12 @@ export default function CarouselHero({ slides, setView, onEnquire }) {
 
         <div className="hero-carousel__bottom">
           <div className="wing-launch">
-            <motion.button className="wing-launch__btn wing-launch__btn--play" whileHover={{ y: -6, scale: 1.02 }} whileTap={{ scale: 0.98 }} onClick={() => setView('play')}>
-              <span className="wing-launch__icon"><Flower2 size={22} /></span>
-              <span><small>PLAY GROUP · AGES 2–6</small><strong>Enter Litera Kids</strong></span>
-              <ArrowUpRight size={22} />
-            </motion.button>
-            <motion.button className="wing-launch__btn wing-launch__btn--senior" whileHover={{ y: -6, scale: 1.02 }} whileTap={{ scale: 0.98 }} onClick={() => setView('senior')}>
-              <span className="wing-launch__icon"><Shield size={22} /></span>
-              <span><small>CLASSES I – X · CBSE</small><strong>Enter Senior Wing</strong></span>
-              <ArrowUpRight size={22} />
-            </motion.button>
+            <button className="wing-launch__link wing-launch__link--play" onClick={() => setView('play')}>
+              <Flower2 size={17} /> <span>Enter Litera Kids</span> <ArrowUpRight size={17} />
+            </button>
+            <button className="wing-launch__link wing-launch__link--senior" onClick={() => setView('senior')}>
+              <Shield size={17} /> <span>Enter Senior Wing</span> <ArrowUpRight size={17} />
+            </button>
           </div>
 
           <div className="hero-carousel__controls">
@@ -111,9 +109,6 @@ export default function CarouselHero({ slides, setView, onEnquire }) {
           </button>
         ))}
       </div>
-
-      <div className="hero-carousel__monogram"><Monogram size={54} /></div>
-      <button className="hero-carousel__scroll" onClick={onEnquire}><Play size={12} fill="currentColor" /> ADMISSIONS OPEN · ENQUIRE</button>
     </section>
   )
 }

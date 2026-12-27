@@ -29,7 +29,7 @@ Your monogram images from `skool related/` are already prepared as transparent P
 - `assets/monogram.png` ← `skool related/arms.jpeg.jpg` (ARMS School crest)
 - `assets/litera-kids.png` ← `skool related/litera kids.jpg` (Litera Kids emblem)
 
-Run `python scripts/prepare_logos.py` any time those source images are updated. `src/components/Monogram.jsx` displays the Litera Kids emblem on the play wing and the ARMS crest elsewhere (header, home carousel, wing heroes, wing showcase cards, footer). To swap in a different file, replace either PNG or add `assets/monogram.svg` / `assets/monogram.webp` — detection is automatic, no code edit needed.
+Run `python scripts/prepare_logos.py` any time those source images are updated. `src/components/Monogram.jsx` displays the Litera Kids emblem on the play wing and the ARMS crest elsewhere (header, wing heroes, wing showcase cards, footer). To swap in a different file, replace either PNG or add `assets/monogram.svg` / `assets/monogram.webp` — detection is automatic, no code edit needed.
 
 ## Photos
 
