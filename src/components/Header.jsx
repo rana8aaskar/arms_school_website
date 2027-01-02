@@ -25,7 +25,6 @@ export default function Header({ view, setView, onEnquire }) {
   const go = (id) => {
     setView(id)
     setOpen(false)
-    window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
   return (
@@ -66,6 +65,7 @@ export default function Header({ view, setView, onEnquire }) {
             {TABS.map((t) => (
               <button key={t.id} onClick={() => go(t.id)}>{t.label}</button>
             ))}
+            <button onClick={() => { setOpen(false); onEnquire() }}>Enquire / Admissions</button>
             <a href="/photos.html">Manage photos</a>
           </motion.nav>
         )}

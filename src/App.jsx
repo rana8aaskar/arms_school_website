@@ -31,6 +31,7 @@ export default function App() {
     const hash = view === 'play' ? '#litera-kids' : view === 'senior' ? '#senior-wing' : ''
     const target = location.pathname + location.search + hash
     if (location.hash !== hash) history.replaceState(null, '', target)
+    window.scrollTo({ top: 0, behavior: 'instant' })
   }, [view])
 
   useEffect(() => {
